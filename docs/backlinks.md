@@ -20,8 +20,8 @@ but rewrite community posts in your own words before posting.
 | 1 | **qa_STT: add a `LICENSE` file (MIT).** README and package.json already say MIT, but GitHub sees no license | Unblocks awesome-diarization, Awesome-Ollama, awesome-open-source-alternatives, PyCoder's Weekly, r/opensource and Show HN credibility | ☑ done 9 Nov |
 | 2 | **qa_STT: switch the default diarizer to `nvidia/diar_streaming_sortformer_4spk-v2`** (CC-BY-4.0), or document the current one | `diar_sortformer_4spk-v1` (used in `server/pipeline/diarize.py`) is **CC-BY-NC-4.0, non-commercial**. A sales tool will be read as commercial use. Verified on Hugging Face | ☐ |
 | 3 | qa_STT: description, homepage (case study), topics, real clone URL in the README instead of `<repository-url>`, a dashboard screenshot | Every list and newsletter reads these first | ☑ all but the screenshot |
-| 4 | **Scrap Exchange: refresh the homepage rates.** The live homepage says "Scrap rate today Pakistan … guide ranges, **April 2026**" | Journalists and Google both see stale "today" prices. This is the main hook for Pakistani media | ☐ |
-| 5 | Send me the full text of both LinkedIn articles and the "AI Coding Agents" publish date | The articles section is built but hidden until it has text. Syndication can't start without it | ☐ |
+| 4 | **Scrap Exchange: refresh the homepage rates.** The live homepage says "Scrap rate today Pakistan … guide ranges, **April 2026**" | Journalists and Google both see stale "today" prices. This is the main hook for Pakistani media | ◐ code fix ready in fyp/web (title says "today" only with data under 7 days old); the real fix is entering rates weekly |
+| 5 | Send me the full text of both LinkedIn articles and the "AI Coding Agents" publish date | The articles section is built but hidden until it has text. Syndication can't start without it | ☑ both published 2 Dec |
 
 ## How links count (verified)
 
@@ -41,7 +41,7 @@ but rewrite community posts in your own words before posting.
 |---|---|
 | awesome-testing #292 | **Merged 19 Oct**, live under "UI & End-to-End Testing" |
 | awesome-regression-testing #126 | Open, mergeable. The maintainer merges in batches; wait |
-| awesome-playwright #236 | Open. At risk: the maintainer recently closed similar PRs as "too new". If closed, resubmit after real traction |
+| awesome-playwright #236 | **Closed 17 Nov, not merged:** "only includes projects that already show some traction (stars, downloads, or users)". Resubmit once it has adoption |
 | awesome-mcp-servers #16177 | Open, blocked by the `missing-glama` label. Fix: list on Glama first (below), then add the score badge |
 
 ## 1. Lists and directories
@@ -52,7 +52,7 @@ proxy-first wording reads as a scraping tool)
 | Venue | Link | Note | Status |
 |---|---|---|---|
 | Glama MCP directory | One followed link | Do first: unblocks awesome-mcp-servers #16177 | ☐ |
-| open-source-mac-os-apps (51k★) | nofollow | Actively merging; qualifies now. Edit `applications.json` | ☐ |
+| open-source-mac-os-apps (51k★) | nofollow | **Needs 5+ stars** (their PR template; repo has 1). PR branch ready in `~/Documents/github/contrib/open-source-mac-os-apps` | ☐ |
 | AlternativeTo | nofollow | Alternative to BrowserStack, Sauce Labs, LambdaTest | ☐ |
 | SaaSHub | nofollow | Must be submitted by a person; list competitors or it sinks in the queue | ☐ |
 | OpenAlternative | nofollow | Curated; most testing entries have more stars | ☐ |
@@ -64,8 +64,8 @@ proxy-first wording reads as a scraping tool)
 
 | Venue | Note | Status |
 |---|---|---|
-| awesome-diarization (1.9k★) | Best fit. Merges within about a day; small projects accepted | ☐ |
-| Awesome-Ollama | License required; run their lint script | ☐ |
+| awesome-diarization (1.9k★) | Best fit. Merges within about a day; small projects accepted. PR branch ready in `~/Documents/github/contrib/` | ☐ |
+| Awesome-Ollama | License required (done). PR branch ready in `~/Documents/github/contrib/`; their linter passes | ☐ |
 | LLMRepos (awesome-local-llms) | Issue form; recent suggestions all accepted | ☐ |
 | NVIDIA NeMo Speech Discussions, "Show and tell" | Exactly the Parakeet/Sortformer audience | ☐ |
 | Ollama README, Community Integrations (186k★) | Very high value, low odds (about 98 similar PRs open) | ☐ |

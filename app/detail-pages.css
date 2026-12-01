@@ -987,6 +987,9 @@ html {
 .article-header .hero-description {
   max-width: none;
 }
+.article-header .hero-byline {
+  margin-top: 16px;
+}
 .article-body h2 {
   font-size: 26px;
   margin: 48px 0 16px;

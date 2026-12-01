@@ -52,13 +52,13 @@ Edit your existing line under "Browser Automation". Use the Glama path Glama ass
 - [UbaidBinWaris/proxy_browser](https://github.com/UbaidBinWaris/proxy_browser) [![UbaidBinWaris/proxy_browser MCP server](https://glama.ai/mcp/servers/UbaidBinWaris/proxy_browser/badges/score.svg)](https://glama.ai/mcp/servers/UbaidBinWaris/proxy_browser) 📇 🏠 🍎 🪟 🐧 - Run geo- and device-aware QA checks on origins you allowlist, with Chromium, Firefox and WebKit.
 ```
 
-### open-source-mac-os-apps (new PR)
-Append to `applications.json` (not README.md). Fill in the PR template checklist and write
+### open-source-mac-os-apps (after 5+ stars)
+Their PR template requires at least 5 stars. Insert into `applications.json` (not README.md) in alphabetical order by title (between "Proton VPN Menu Bar" and "ProxyAudit"), using the file's `"key" : value` style. Already prepared in `~/Documents/github/contrib/open-source-mac-os-apps`. Fill in the PR template checklist and write
 a body of at least 5 characters, or their Danger check fails.
 ```json
 {
     "short_description": "Desktop QA browser for testing your own website forms across browsers, 226 device presets and US locations, with recorded scenario matrices and saved run evidence.",
-    "categories": ["web-development"],
+    "categories": ["development/web-development"],
     "repo_url": "https://github.com/UbaidBinWaris/proxy_browser",
     "title": "Proxy QA Browser",
     "icon_url": "https://raw.githubusercontent.com/UbaidBinWaris/proxy_browser/main/build/icons/icon.png",
