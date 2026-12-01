@@ -46,3 +46,6 @@ next-env.d.ts
 
 # Playwright MCP browser-tool artifacts
 .playwright-mcp/
+
+# Outreach drafts and send log (private: recipients and pitches)
+/outreach/
