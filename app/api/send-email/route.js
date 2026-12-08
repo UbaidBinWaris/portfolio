@@ -1,7 +1,21 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Created on first request so builds without RESEND_API_KEY don't fail.
+let resend;
+function getResend() {
+  if (!resend) resend = new Resend(process.env.RESEND_API_KEY);
+  return resend;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 export async function POST(request) {
   try {
@@ -39,10 +53,20 @@ export async function POST(request) {
       );
     }
 
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { error: 'Email service is not configured' },
+        { status: 503 }
+      );
+    }
+
     const { name, email, message } = await request.json();
 
     // Validation
-    if (!name || !email || !message) {
+    if (
+      typeof name !== 'string' || typeof email !== 'string' || typeof message !== 'string' ||
+      !name.trim() || !email.trim() || !message.trim()
+    ) {
       return NextResponse.json(
         { error: 'Name, email, and message are required' },
         { status: 400 }
@@ -59,18 +83,19 @@ export async function POST(request) {
     }
 
     // Send email
-    const data = await resend.emails.send({
+    const safeName = escapeHtml(name);
+    const data = await getResend().emails.send({
       from: process.env.EMAIL_FROM || 'onboarding@resend.dev',
       to: process.env.EMAIL_TO || 'ubaidbinwaris@example.com',
-      subject: `Portfolio Contact: Message from ${name}`,
+      subject: `Portfolio Contact: Message from ${name.replace(/[\r\n]+/g, ' ')}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #63B8B2;">New Contact Form Submission</h2>
           <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <p style="margin: 10px 0;"><strong>Name:</strong> ${name}</p>
-            <p style="margin: 10px 0;"><strong>Email:</strong> ${email}</p>
+            <p style="margin: 10px 0;"><strong>Name:</strong> ${safeName}</p>
+            <p style="margin: 10px 0;"><strong>Email:</strong> ${escapeHtml(email)}</p>
             <p style="margin: 10px 0;"><strong>Message:</strong></p>
-            <p style="background-color: white; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${message}</p>
+            <p style="background-color: white; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${escapeHtml(message)}</p>
           </div>
           <p style="color: #666; font-size: 12px; margin-top: 20px;">
             This message was sent from your portfolio contact form.
@@ -83,7 +108,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Error sending email:', error);
     return NextResponse.json(
-      { error: 'Failed to send email', details: error.message },
+      { error: 'Failed to send email' },
       { status: 500 }
     );
   }
